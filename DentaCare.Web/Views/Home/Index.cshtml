@@ -1,8 +1,19 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using System.Globalization
+@{
+    ViewData["Title"] = L["AppName"].Value;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container py-4">
+    <h1>@L["AppName"]</h1>
+    <p class="lead">@L["Welcome"]</p>
+    <p>@L["Tagline"]</p>
+
+    <ul>
+        <li>Culture: @CultureInfo.CurrentCulture.Name</li>
+        <li>UI culture: @CultureInfo.CurrentUICulture.Name</li>
+        <li>RTL: @CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft</li>
+        <li>Date: @DateTime.Now.ToString("D")</li>
+    </ul>
+
+    <a href="/ar">العربية</a> | <a href="/en">English</a>
 </div>

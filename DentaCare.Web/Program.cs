@@ -1,30 +1,38 @@
 using DentaCare.Web.Configuration;
 using DentaCare.Web.Constants;
 using DentaCare.Web.Data;
+using DentaCare.Web.Data.Seed;
+using DentaCare.Web.Extensions;
 using DentaCare.Web.Models.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using DentaCare.Web.Data.Seed;
+using Microsoft.Extensions.Options;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// 1) MVC + anti-forgery token on every POST request (protects against CSRF)
+// 1) MVC + anti-forgery on every POST + view/validation-message localization
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
-});
+})
+.AddViewLocalization()
+.AddDataAnnotationsLocalization();
 
-// 2) Settings classes bound to appsettings.json (Options pattern)
+// 2) Settings classes bound to appsettings.json
 builder.Services.Configure<ClinicOptions>(builder.Configuration.GetSection(ClinicOptions.SectionName));
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
 builder.Services.Configure<UploadOptions>(builder.Configuration.GetSection(UploadOptions.SectionName));
 builder.Services.Configure<WhatsAppOptions>(builder.Configuration.GetSection(WhatsAppOptions.SectionName));
 
-// 3) Database. The key "DefaultConnection" must match appsettings.json
+// 3) Localization (Arabic / English)
+builder.Services.AddLocalizationConfiguration(builder.Configuration);
+
+// 4) Database
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// 4) Identity: users, roles, password rules, lockout
+// 5) Identity
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
@@ -39,25 +47,28 @@ builder.Services
         options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
 
         options.User.RequireUniqueEmail = true;
-        options.SignIn.RequireConfirmedAccount = false; // we turn this on later with email confirmation
+        options.SignIn.RequireConfirmedAccount = false;
     })
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
 
-// 5) Login cookie settings
+// 6) Login cookie
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
     options.LogoutPath = "/Account/Logout";
     options.AccessDeniedPath = "/Account/AccessDenied";
-    options.Cookie.HttpOnly = true;                          // JavaScript cannot read the cookie
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // sent over HTTPS only
+    options.Cookie.HttpOnly = true;
+    // Development runs on plain http://localhost, so the cookie must not require HTTPS there.
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.ExpireTimeSpan = TimeSpan.FromHours(8);
     options.SlidingExpiration = true;
 });
 
-// 6) Authorization policies (names are in Constants/Policies.cs)
+// 7) Authorization policies
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy(Policies.StaffOnly, p => p.RequireRole(Roles.SuperAdmin, Roles.Admin, Roles.Receptionist))
     .AddPolicy(Policies.AdminOnly, p => p.RequireRole(Roles.SuperAdmin, Roles.Admin))
@@ -66,28 +77,36 @@ builder.Services.AddAuthorizationBuilder()
 
 var app = builder.Build();
 
+var clinicOptions = app.Services.GetRequiredService<IOptions<ClinicOptions>>().Value;
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler($"/{clinicOptions.DefaultCulture}/Home/Error");
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
+app.UseDefaultCultureRedirect();   // "/" -> "/ar"
 app.UseRouting();
-
-app.UseAuthentication(); // who are you?   (must come BEFORE authorization)
-app.UseAuthorization();  // what may you do?
+app.UseRequestLocalization();      // after routing: it reads {culture} from the route
+app.UseAuthentication();           // who are you?
+app.UseAuthorization();            // what may you do?
 
 app.MapStaticAssets();
 
-// Areas (Admin, Doctor, Patient) must be mapped before the default route
+var cultureConstraint = string.Join("|", clinicOptions.SupportedCultures); // "ar|en"
+
 app.MapControllerRoute(
     name: "areas",
-    pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
+    pattern: "{culture}/{area:exists}/{controller=Dashboard}/{action=Index}/{id?}",
+    defaults: null,
+    constraints: new { culture = cultureConstraint });
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{culture}/{controller=Home}/{action=Index}/{id?}",
+    defaults: null,
+    constraints: new { culture = cultureConstraint })
     .WithStaticAssets();
 
 await AppDbInitializer.InitializeAsync(app.Services);
