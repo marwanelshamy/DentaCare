@@ -4,7 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+	  <EmbeddedResourceUseDependentUponConvention>false</EmbeddedResourceUseDependentUponConvention>
     <UserSecretsId>22062076-699f-4a45-92e6-0752d8e0adc5</UserSecretsId>
+	  
   </PropertyGroup>
 
   <ItemGroup>
