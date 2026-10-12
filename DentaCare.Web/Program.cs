@@ -5,7 +5,7 @@ using DentaCare.Web.Models.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
+using DentaCare.Web.Data.Seed;
 var builder = WebApplication.CreateBuilder(args);
 
 // 1) MVC + anti-forgery token on every POST request (protects against CSRF)
@@ -89,5 +89,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+await AppDbInitializer.InitializeAsync(app.Services);
 
 app.Run();
