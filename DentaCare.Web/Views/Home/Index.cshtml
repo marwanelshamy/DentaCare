@@ -1,19 +1,9 @@
-﻿@using System.Globalization
-@{
-    ViewData["Title"] = L["AppName"].Value;
+﻿@{
+    ViewData["Title"] = L["Nav_Home"].Value;
 }
 
-<div class="container py-4">
-    <h1>@L["AppName"]</h1>
-    <p class="lead">@L["Welcome"]</p>
-    <p>@L["Tagline"]</p>
-
-    <ul>
-        <li>Culture: @CultureInfo.CurrentCulture.Name</li>
-        <li>UI culture: @CultureInfo.CurrentUICulture.Name</li>
-        <li>RTL: @CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft</li>
-        <li>Date: @DateTime.Now.ToString("D")</li>
-    </ul>
-
-    <a href="/ar">العربية</a> | <a href="/en">English</a>
-</div>
+<section class="hero p-5 text-center">
+    <h1 class="display-5 fw-bold">@L["Welcome"]</h1>
+    <p class="lead mb-4">@L["Tagline"]</p>
+    <a class="btn btn-light btn-lg" href="#">@L["Nav_Book"]</a>
+</section>

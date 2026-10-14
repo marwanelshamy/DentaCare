@@ -15,4 +15,12 @@
 	<data name="AppName" xml:space="preserve"><value>دنتا كير</value></data>
 	<data name="Welcome" xml:space="preserve"><value>مرحباً بكم في عيادتنا</value></data>
 	<data name="Tagline" xml:space="preserve"><value>ابتسامتك تبدأ من هنا</value></data>
+	<data name="Nav_Home" xml:space="preserve"><value>الرئيسية</value></data>
+	<data name="Nav_Doctors" xml:space="preserve"><value>الأطباء</value></data>
+	<data name="Nav_Services" xml:space="preserve"><value>الخدمات</value></data>
+	<data name="Nav_Packages" xml:space="preserve"><value>الباقات</value></data>
+	<data name="Nav_Contact" xml:space="preserve"><value>تواصل معنا</value></data>
+	<data name="Nav_Privacy" xml:space="preserve"><value>سياسة الخصوصية</value></data>
+	<data name="Nav_Book" xml:space="preserve"><value>احجز موعد</value></data>
+	<data name="Footer_Rights" xml:space="preserve"><value>جميع الحقوق محفوظة</value></data>
 </root>

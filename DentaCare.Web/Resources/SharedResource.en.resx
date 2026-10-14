@@ -15,4 +15,13 @@
 	<data name="AppName" xml:space="preserve"><value>DentaCare</value></data>
 	<data name="Welcome" xml:space="preserve"><value>Welcome to our clinic</value></data>
 	<data name="Tagline" xml:space="preserve"><value>Your smile starts here</value></data>
+	<data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+	<data name="Nav_Doctors" xml:space="preserve"><value>Doctors</value></data>
+	<data name="Nav_Services" xml:space="preserve"><value>Services</value></data>
+	<data name="Nav_Packages" xml:space="preserve"><value>Packages</value></data>
+	<data name="Nav_Contact" xml:space="preserve"><value>Contact us</value></data>
+	<data name="Nav_Privacy" xml:space="preserve"><value>Privacy</value></data>
+	<data name="Nav_Book" xml:space="preserve"><value>Book appointment</value></data>
+	<data name="Footer_Rights" xml:space="preserve"><value>All rights reserved</value></data>
+
 </root>

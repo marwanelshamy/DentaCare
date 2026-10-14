@@ -1,0 +1,10 @@
+:root {
+    --dc-primary: #0e7c86;
+    --dc-primary-rgb: 14, 124, 134;
+    --dc-primary-dark: #0a5c64;
+    --dc-accent: #f4b942;
+    --dc-surface: #f7fafb;
+    --dc-text: #1f2d3d;
+    --dc-radius: 0.75rem;
+    --dc-font: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+}
