@@ -1,0 +1,11 @@
+﻿@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => ctrl == name ? "active" : "";
+}
+<nav class="nav flex-column dash-nav">
+    <a class="nav-link @Active("Dashboard")" asp-area="Patient" asp-controller="Dashboard" asp-action="Index">@L["Menu_Dashboard"]</a>
+    <a class="nav-link" href="#">@L["Menu_MyAppointments"]</a>
+    <a class="nav-link" href="#">@L["Menu_MedicalProfile"]</a>
+    <hr class="border-light opacity-25" />
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">@L["Menu_ViewSite"]</a>
+</nav>

@@ -1,0 +1,15 @@
+﻿@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => ctrl == name ? "active" : "";
+}
+<nav class="nav flex-column dash-nav">
+    <a class="nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@L["Menu_Dashboard"]</a>
+    @* "#" links are placeholders. We replace each one when its feature is built. *@
+    <a class="nav-link" href="#">@L["Menu_Appointments"]</a>
+    <a class="nav-link" href="#">@L["Menu_Patients"]</a>
+    <a class="nav-link" href="#">@L["Menu_Doctors"]</a>
+    <a class="nav-link" href="#">@L["Menu_Services"]</a>
+    <a class="nav-link" href="#">@L["Menu_Settings"]</a>
+    <hr class="border-light opacity-25" />
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">@L["Menu_ViewSite"]</a>
+</nav>

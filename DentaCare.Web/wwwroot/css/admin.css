@@ -1,0 +1,55 @@
+.dash-sidebar {
+    --bs-offcanvas-width: 260px;
+}
+
+.dash-sidebar-inner {
+    background: var(--dc-primary-dark);
+    color: #fff;
+    min-height: 100vh;
+    width: 100%;
+    padding: 1rem;
+}
+
+@media (min-width: 992px) {
+    .dash-sidebar {
+        flex: 0 0 260px;
+        width: 260px;
+    }
+}
+
+.dash-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 0.5rem 0.75rem 1.25rem;
+}
+
+.dash-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: var(--dc-radius);
+    padding: 0.6rem 0.75rem;
+}
+
+    .dash-nav .nav-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
+    .dash-nav .nav-link.active {
+        background: var(--dc-primary);
+        color: #fff;
+    }
+
+.dash-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.dash-topbar {
+    background: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 0.75rem 1.25rem;
+}
+
+.dash-content {
+    padding: 1.5rem;
+}

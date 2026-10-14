@@ -23,5 +23,18 @@
 	<data name="Nav_Privacy" xml:space="preserve"><value>Privacy</value></data>
 	<data name="Nav_Book" xml:space="preserve"><value>Book appointment</value></data>
 	<data name="Footer_Rights" xml:space="preserve"><value>All rights reserved</value></data>
-
+	<data name="Menu_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+	<data name="Menu_Appointments" xml:space="preserve"><value>Appointments</value></data>
+	<data name="Menu_Patients" xml:space="preserve"><value>Patients</value></data>
+	<data name="Menu_Doctors" xml:space="preserve"><value>Doctors</value></data>
+	<data name="Menu_Services" xml:space="preserve"><value>Services</value></data>
+	<data name="Menu_Settings" xml:space="preserve"><value>Clinic settings</value></data>
+	<data name="Menu_MySchedule" xml:space="preserve"><value>My schedule</value></data>
+	<data name="Menu_MyPatients" xml:space="preserve"><value>My patients</value></data>
+	<data name="Menu_MyAppointments" xml:space="preserve"><value>My appointments</value></data>
+	<data name="Menu_MedicalProfile" xml:space="preserve"><value>Medical profile</value></data>
+	<data name="Menu_ViewSite" xml:space="preserve"><value>View website</value></data>
+	<data name="Menu_Logout" xml:space="preserve"><value>Log out</value></data>
+	<data name="Dash_Welcome" xml:space="preserve"><value>Welcome back</value></data>
+	<data name="Dash_ComingSoon" xml:space="preserve"><value>This section will be built in the next phases.</value></data>
 </root>

@@ -23,4 +23,20 @@
 	<data name="Nav_Privacy" xml:space="preserve"><value>سياسة الخصوصية</value></data>
 	<data name="Nav_Book" xml:space="preserve"><value>احجز موعد</value></data>
 	<data name="Footer_Rights" xml:space="preserve"><value>جميع الحقوق محفوظة</value></data>
+
+	<data name="Menu_Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+	<data name="Menu_Appointments" xml:space="preserve"><value>المواعيد</value></data>
+	<data name="Menu_Patients" xml:space="preserve"><value>المرضى</value></data>
+	<data name="Menu_Doctors" xml:space="preserve"><value>الأطباء</value></data>
+	<data name="Menu_Services" xml:space="preserve"><value>الخدمات</value></data>
+	<data name="Menu_Settings" xml:space="preserve"><value>إعدادات العيادة</value></data>
+	<data name="Menu_MySchedule" xml:space="preserve"><value>جدولي</value></data>
+	<data name="Menu_MyPatients" xml:space="preserve"><value>مرضاي</value></data>
+	<data name="Menu_MyAppointments" xml:space="preserve"><value>مواعيدي</value></data>
+	<data name="Menu_MedicalProfile" xml:space="preserve"><value>الملف الطبي</value></data>
+	<data name="Menu_ViewSite" xml:space="preserve"><value>عرض الموقع</value></data>
+	<data name="Menu_Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+	<data name="Dash_Welcome" xml:space="preserve"><value>أهلاً بعودتك</value></data>
+	<data name="Dash_ComingSoon" xml:space="preserve"><value>سيتم بناء هذا القسم في المراحل القادمة.</value></data>
+
 </root>

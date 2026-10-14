@@ -1,0 +1,76 @@
+﻿@using System.Globalization
+@{
+    var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+
+    // Pick the sidebar menu that belongs to the current area
+    var area = ViewContext.RouteData.Values["area"]?.ToString()?.ToLowerInvariant();
+    var menuName = area switch
+    {
+        "admin" => "_AdminMenu",
+        "doctor" => "_DoctorMenu",
+        _ => "_PatientMenu"
+    };
+}
+<!DOCTYPE html>
+<html lang="@lang" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>@ViewData["Title"] - @L["AppName"]</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    }
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="d-lg-flex">
+
+        @* Sidebar: always visible on large screens, slides in on phones *@
+        <aside class="offcanvas-lg offcanvas-start dash-sidebar" tabindex="-1" id="dashSidebar">
+            <div class="dash-sidebar-inner">
+                <div class="dash-brand">@L["AppName"]</div>
+                <partial name="@menuName" />
+            </div>
+        </aside>
+
+        <div class="dash-main">
+            <header class="dash-topbar d-flex align-items-center gap-2">
+                <button class="btn btn-outline-primary btn-sm d-lg-none" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#dashSidebar" aria-controls="dashSidebar">
+                    &#9776;
+                </button>
+
+                <h1 class="h5 mb-0 me-auto">@ViewData["Title"]</h1>
+
+                @await Component.InvokeAsync("LanguageSwitcher")
+                <span class="text-muted small d-none d-md-inline">@User.Identity?.Name</span>
+
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                    <button type="submit" class="btn btn-outline-secondary btn-sm">@L["Menu_Logout"]</button>
+                </form>
+            </header>
+
+            <main class="dash-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
