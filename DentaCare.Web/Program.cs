@@ -29,6 +29,9 @@ builder.Services.Configure<UploadOptions>(builder.Configuration.GetSection(Uploa
 builder.Services.Configure<WhatsAppOptions>(builder.Configuration.GetSection(WhatsAppOptions.SectionName));
 
 // 3) Localization (Arabic / English)
+builder.Services.AddLocalizationConfiguration(builder.Configuration);
+
+// 3b) Application services (AccountService and later feature services)
 builder.Services.AddApplicationServices();
 
 // 4) Database

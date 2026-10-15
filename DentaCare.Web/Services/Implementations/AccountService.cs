@@ -27,7 +27,6 @@ public class AccountService : IAccountService
         if (user is null)
             return ServiceResult<LoginSuccess>.Failure("invalid", "Incorrect email or password.");
 
-        // Verifies the password AND counts failed attempts toward lockout
         var check = await _signIn.CheckPasswordSignInAsync(user, password, lockoutOnFailure: true);
 
         if (check.IsLockedOut)
@@ -39,7 +38,6 @@ public class AccountService : IAccountService
         if (!check.Succeeded)
             return ServiceResult<LoginSuccess>.Failure("invalid", "Incorrect email or password.");
 
-        // Checked only AFTER the password is correct, so strangers cannot discover disabled accounts
         if (!user.IsActive)
             return ServiceResult<LoginSuccess>.Failure("inactive", "Account disabled.");
 
@@ -51,5 +49,9 @@ public class AccountService : IAccountService
         return ServiceResult<LoginSuccess>.Success(new LoginSuccess(roles));
     }
 
-    public Task LogoutAsync() => _signIn.SignOutAsync();
+    public async Task LogoutAsync()
+    {
+        await _signIn.SignOutAsync();
+        _logger.LogInformation("User logged out");
+    }
 }

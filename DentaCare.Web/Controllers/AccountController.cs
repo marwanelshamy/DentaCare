@@ -5,7 +5,8 @@ using DentaCare.Web.ViewModels.Account;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
-
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Identity;
 namespace DentaCare.Web.Controllers;
 
 public class AccountController : Controller
@@ -51,7 +52,6 @@ public class AccountController : Controller
             return View(model);
         }
 
-        // Only follow return URLs that belong to this site (prevents open-redirect attacks)
         if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
             return LocalRedirect(model.ReturnUrl);
 
@@ -59,10 +59,11 @@ public class AccountController : Controller
     }
 
     [HttpPost]
-    [Authorize]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
     {
         await _accounts.LogoutAsync();
+        await HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme); // makes sure the login cookie is removed
         return RedirectToAction("Index", "Home", new { area = "" });
     }
 

@@ -59,7 +59,8 @@
                 @await Component.InvokeAsync("LanguageSwitcher")
                 <span class="text-muted small d-none d-md-inline">@User.Identity?.Name</span>
 
-                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                <form method="post" action="/@lang/Account/Logout" class="m-0">
+                    @Html.AntiForgeryToken()
                     <button type="submit" class="btn btn-outline-secondary btn-sm">@L["Menu_Logout"]</button>
                 </form>
             </header>
