@@ -3,4 +3,4 @@ Dental clinic management and online appointment booking system for clinics in Eg
 Built with ASP.NET Core MVC, EF Core, SQL Server and Identity. Arabic and English.
 
 ## Status
-Phase 0: Foundation (in progress)
+Phase 1: spec (in progress)
