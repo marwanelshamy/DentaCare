@@ -51,6 +51,14 @@
 
                     <div class="d-flex align-items-center gap-2">
                         @await Component.InvokeAsync("LanguageSwitcher")
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a class="btn btn-outline-primary btn-sm" asp-controller="Account" asp-action="GoToDashboard">@L["Nav_Dashboard"]</a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-primary btn-sm" asp-controller="Account" asp-action="Login">@L["Nav_Login"]</a>
+                        }
                         <a class="btn btn-primary btn-sm" href="#">@L["Nav_Book"]</a>
                     </div>
                 </div>

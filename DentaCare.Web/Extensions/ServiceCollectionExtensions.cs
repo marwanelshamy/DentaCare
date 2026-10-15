@@ -1,18 +1,26 @@
 using System.Globalization;
 using DentaCare.Web.Configuration;
 using DentaCare.Web.Helpers;
+using DentaCare.Web.Services.Implementations;
+using DentaCare.Web.Services.Interfaces;
 using Microsoft.AspNetCore.Localization;
 
 namespace DentaCare.Web.Extensions;
 
 public static class ServiceCollectionExtensions
 {
+    public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+    {
+        services.AddScoped<IAccountService, AccountService>();
+        // Each new feature service is registered here.
+        return services;
+    }
+
     public static IServiceCollection AddLocalizationConfiguration(
         this IServiceCollection services, IConfiguration config)
     {
         var clinic = config.GetSection(ClinicOptions.SectionName).Get<ClinicOptions>() ?? new ClinicOptions();
 
-        // .resx files live in the /Resources folder
         services.AddLocalization(options => options.ResourcesPath = "Resources");
 
         services.Configure<RequestLocalizationOptions>(options =>
@@ -25,7 +33,6 @@ public static class ServiceCollectionExtensions
             options.SupportedCultures = cultures;
             options.SupportedUICultures = cultures;
 
-            // Only one source of language: the {culture} value in the URL
             options.RequestCultureProviders.Clear();
             options.RequestCultureProviders.Add(new CustomRequestCultureProvider(context =>
             {
