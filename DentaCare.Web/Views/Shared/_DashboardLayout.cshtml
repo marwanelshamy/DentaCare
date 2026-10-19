@@ -12,6 +12,7 @@
         _ => "_PatientMenu"
     };
 }
+
 <!DOCTYPE html>
 <html lang="@lang" dir="@(isRtl ? "rtl" : "ltr")">
 <head>
@@ -64,14 +65,16 @@
                     <button type="submit" class="btn btn-outline-secondary btn-sm">@L["Menu_Logout"]</button>
                 </form>
             </header>
-
             <main class="dash-content">
+                <partial name="_Alerts" />
                 @RenderBody()
             </main>
         </div>
     </div>
 
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

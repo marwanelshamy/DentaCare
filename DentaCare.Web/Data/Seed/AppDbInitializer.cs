@@ -26,5 +26,6 @@ public static class AppDbInitializer
 
         await RoleSeeder.SeedAsync(sp.GetRequiredService<RoleManager<IdentityRole>>(), logger);
         await AdminUserSeeder.SeedAsync(sp.GetRequiredService<UserManager<ApplicationUser>>(), config, logger);
+        await SpecializationSeeder.SeedAsync(db, logger);
     }
 }
