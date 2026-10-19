@@ -8,7 +8,6 @@ public static class AppDbInitializer
 {
     public static async Task InitializeAsync(IServiceProvider services)
     {
-        // Seeding runs outside an HTTP request, so we create our own DI scope.
         using var scope = services.CreateScope();
         var sp = scope.ServiceProvider;
 
@@ -17,8 +16,6 @@ public static class AppDbInitializer
         var config = sp.GetRequiredService<IConfiguration>();
         var db = sp.GetRequiredService<AppDbContext>();
 
-        // Apply migrations automatically in Development.
-        // In production this happens only if you set "Database:AutoMigrate": true.
         if (env.IsDevelopment() || config.GetValue<bool>("Database:AutoMigrate"))
         {
             await db.Database.MigrateAsync();
@@ -27,5 +24,6 @@ public static class AppDbInitializer
         await RoleSeeder.SeedAsync(sp.GetRequiredService<RoleManager<IdentityRole>>(), logger);
         await AdminUserSeeder.SeedAsync(sp.GetRequiredService<UserManager<ApplicationUser>>(), config, logger);
         await SpecializationSeeder.SeedAsync(db, logger);
+        await ServiceCatalogSeeder.SeedAsync(db, logger);
     }
 }

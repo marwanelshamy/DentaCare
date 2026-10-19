@@ -13,7 +13,10 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     }
 
     // DbSet<T> properties are added here, one per entity, as we build each feature.
-   public DbSet<Specialization> Specializations { get; set; } = null!;
+
+    public DbSet<Specialization> Specializations { get; set; } = null!;
+    public DbSet<ServiceCategory> ServiceCategories { get; set; } = null!;
+    public DbSet<DentalService> DentalServices { get; set; } = null!;
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder); // REQUIRED: creates the Identity tables
