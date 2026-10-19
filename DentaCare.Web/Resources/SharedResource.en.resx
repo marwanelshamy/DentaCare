@@ -37,7 +37,6 @@
 	<data name="Menu_Logout" xml:space="preserve"><value>Log out</value></data>
 	<data name="Dash_Welcome" xml:space="preserve"><value>Welcome back</value></data>
 	<data name="Dash_ComingSoon" xml:space="preserve"><value>This section will be built in the next phases.</value></data>
-
 	<data name="Nav_Login" xml:space="preserve"><value>Log in</value></data>
 	<data name="Nav_Dashboard" xml:space="preserve"><value>My dashboard</value></data>
 	<data name="Login_Title" xml:space="preserve"><value>Log in</value></data>
@@ -53,4 +52,14 @@
 	<data name="AccessDenied_Text" xml:space="preserve"><value>You do not have permission to open this page.</value></data>
 	<data name="Validation_Required" xml:space="preserve"><value>{0} is required</value></data>
 	<data name="Validation_Email" xml:space="preserve"><value>Enter a valid email address</value></data>
+	<data name="Spec_NameEn" xml:space="preserve"><value>Name (English)</value></data>
+	<data name="Spec_NameAr" xml:space="preserve"><value>Name (Arabic)</value></data>
+	<data name="Spec_DescriptionEn" xml:space="preserve"><value>Description (English)</value></data>
+	<data name="Spec_DescriptionAr" xml:space="preserve"><value>Description (Arabic)</value></data>
+	<data name="Spec_Slug" xml:space="preserve"><value>Slug (URL name)</value></data>
+	<data name="Spec_DisplayOrder" xml:space="preserve"><value>Display order</value></data>
+	<data name="Spec_IsActive" xml:space="preserve"><value>Active</value></data>
+	<data name="Validation_MaxLength" xml:space="preserve"><value>{0} must be at most {1} characters</value></data>
+	<data name="Validation_Slug" xml:space="preserve"><value>Use lowercase English letters, numbers and dashes only</value></data>
+	<data name="Validation_Range" xml:space="preserve"><value>{0} must be between {1} and {2}</value></data>
 </root>
