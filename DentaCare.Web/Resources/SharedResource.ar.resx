@@ -47,4 +47,29 @@
 	<data name="Validation_MaxLength" xml:space="preserve"><value>{0} يجب ألا يزيد عن {1} حرف</value></data>
 	<data name="Validation_Slug" xml:space="preserve"><value>استخدم حروفاً إنجليزية صغيرة وأرقاماً وشرطات فقط</value></data>
 	<data name="Validation_Range" xml:space="preserve"><value>{0} يجب أن يكون بين {1} و{2}</value></data>
+	<data name="Menu_Specializations" xml:space="preserve"><value>التخصصات</value></data>
+	<data name="Spec_Add" xml:space="preserve"><value>إضافة تخصص</value></data>
+	<data name="Spec_Edit" xml:space="preserve"><value>تعديل تخصص</value></data>
+	<data name="Spec_Created" xml:space="preserve"><value>تم إضافة التخصص بنجاح.</value></data>
+	<data name="Spec_Updated" xml:space="preserve"><value>تم تعديل التخصص بنجاح.</value></data>
+	<data name="Spec_Deleted" xml:space="preserve"><value>تم حذف التخصص.</value></data>
+	<data name="Spec_SlugTaken" xml:space="preserve"><value>اسم الرابط هذا مستخدم في تخصص آخر.</value></data>
+	<data name="Spec_SlugInvalid" xml:space="preserve"><value>تعذر إنشاء اسم الرابط. اكتبه بحروف إنجليزية وأرقام وشرطات.</value></data>
+	<data name="Spec_SlugHint" xml:space="preserve"><value>اتركه فارغاً ليتم إنشاؤه من الاسم الإنجليزي.</value></data>
+	<data name="Common_Search" xml:space="preserve"><value>بحث</value></data>
+	<data name="Common_SearchPlaceholder" xml:space="preserve"><value>ابحث بالاسم أو اسم الرابط...</value></data>
+	<data name="Common_Save" xml:space="preserve"><value>حفظ</value></data>
+	<data name="Common_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+	<data name="Common_Edit" xml:space="preserve"><value>تعديل</value></data>
+	<data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
+	<data name="Common_Actions" xml:space="preserve"><value>الإجراءات</value></data>
+	<data name="Common_Status" xml:space="preserve"><value>الحالة</value></data>
+	<data name="Common_Active" xml:space="preserve"><value>مفعّل</value></data>
+	<data name="Common_Inactive" xml:space="preserve"><value>غير مفعّل</value></data>
+	<data name="Common_NoResults" xml:space="preserve"><value>لا توجد نتائج.</value></data>
+	<data name="Common_Previous" xml:space="preserve"><value>السابق</value></data>
+	<data name="Common_Next" xml:space="preserve"><value>التالي</value></data>
+	<data name="Common_Order" xml:space="preserve"><value>الترتيب</value></data>
+	<data name="Common_Total" xml:space="preserve"><value>الإجمالي</value></data>
+	<data name="Common_ConfirmDelete" xml:space="preserve"><value>هل أنت متأكد من حذف هذا العنصر؟</value></data>
 </root>
