@@ -72,4 +72,9 @@
 	<data name="Common_Order" xml:space="preserve"><value>الترتيب</value></data>
 	<data name="Common_Total" xml:space="preserve"><value>الإجمالي</value></data>
 	<data name="Common_ConfirmDelete" xml:space="preserve"><value>هل أنت متأكد من حذف هذا العنصر؟</value></data>
+	<data name="Cat_NameEn" xml:space="preserve"><value>الاسم (إنجليزي)</value></data>
+	<data name="Cat_NameAr" xml:space="preserve"><value>الاسم (عربي)</value></data>
+	<data name="Cat_Slug" xml:space="preserve"><value>اسم الرابط (Slug)</value></data>
+	<data name="Cat_DisplayOrder" xml:space="preserve"><value>ترتيب العرض</value></data>
+	<data name="Cat_IsActive" xml:space="preserve"><value>مفعّل</value></data>
 </root>
