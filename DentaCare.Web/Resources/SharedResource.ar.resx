@@ -77,4 +77,15 @@
 	<data name="Cat_Slug" xml:space="preserve"><value>اسم الرابط (Slug)</value></data>
 	<data name="Cat_DisplayOrder" xml:space="preserve"><value>ترتيب العرض</value></data>
 	<data name="Cat_IsActive" xml:space="preserve"><value>مفعّل</value></data>
+	<data name="Menu_ServiceCategories" xml:space="preserve"><value>أقسام الخدمات</value></data>
+	<data name="Cat_Add" xml:space="preserve"><value>إضافة قسم</value></data>
+	<data name="Cat_Edit" xml:space="preserve"><value>تعديل قسم</value></data>
+	<data name="Cat_Created" xml:space="preserve"><value>تم إضافة القسم بنجاح.</value></data>
+	<data name="Cat_Updated" xml:space="preserve"><value>تم تعديل القسم بنجاح.</value></data>
+	<data name="Cat_Deleted" xml:space="preserve"><value>تم حذف القسم.</value></data>
+	<data name="Cat_SlugTaken" xml:space="preserve"><value>اسم الرابط هذا مستخدم في قسم آخر.</value></data>
+	<data name="Cat_SlugInvalid" xml:space="preserve"><value>تعذر إنشاء اسم الرابط. اكتبه بحروف إنجليزية وأرقام وشرطات.</value></data>
+	<data name="Cat_SlugHint" xml:space="preserve"><value>اتركه فارغاً ليتم إنشاؤه من الاسم الإنجليزي.</value></data>
+	<data name="Cat_HasServices" xml:space="preserve"><value>هذا القسم ما زال يحتوي على خدمات. انقلها أو احذفها أولاً.</value></data>
+	<data name="Cat_ServicesCount" xml:space="preserve"><value>الخدمات</value></data>
 </root>

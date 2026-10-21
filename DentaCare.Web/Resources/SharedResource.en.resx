@@ -92,4 +92,15 @@
 	<data name="Cat_Slug" xml:space="preserve"><value>Slug (URL name)</value></data>
 	<data name="Cat_DisplayOrder" xml:space="preserve"><value>Display order</value></data>
 	<data name="Cat_IsActive" xml:space="preserve"><value>Active</value></data>
+	<data name="Menu_ServiceCategories" xml:space="preserve"><value>Service categories</value></data>
+	<data name="Cat_Add" xml:space="preserve"><value>Add category</value></data>
+	<data name="Cat_Edit" xml:space="preserve"><value>Edit category</value></data>
+	<data name="Cat_Created" xml:space="preserve"><value>Category created successfully.</value></data>
+	<data name="Cat_Updated" xml:space="preserve"><value>Category updated successfully.</value></data>
+	<data name="Cat_Deleted" xml:space="preserve"><value>Category deleted.</value></data>
+	<data name="Cat_SlugTaken" xml:space="preserve"><value>This slug is already used by another category.</value></data>
+	<data name="Cat_SlugInvalid" xml:space="preserve"><value>Could not build a slug. Enter one using English letters, numbers and dashes.</value></data>
+	<data name="Cat_SlugHint" xml:space="preserve"><value>Leave empty to generate it from the English name.</value></data>
+	<data name="Cat_HasServices" xml:space="preserve"><value>This category still contains services. Move or delete them first.</value></data>
+	<data name="Cat_ServicesCount" xml:space="preserve"><value>Services</value></data>
 </root>
