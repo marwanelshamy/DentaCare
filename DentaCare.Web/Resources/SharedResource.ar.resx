@@ -88,4 +88,16 @@
 	<data name="Cat_SlugHint" xml:space="preserve"><value>اتركه فارغاً ليتم إنشاؤه من الاسم الإنجليزي.</value></data>
 	<data name="Cat_HasServices" xml:space="preserve"><value>هذا القسم ما زال يحتوي على خدمات. انقلها أو احذفها أولاً.</value></data>
 	<data name="Cat_ServicesCount" xml:space="preserve"><value>الخدمات</value></data>
+	<data name="Svc_Category" xml:space="preserve"><value>القسم</value></data>
+	<data name="Svc_NameEn" xml:space="preserve"><value>الاسم (إنجليزي)</value></data>
+	<data name="Svc_NameAr" xml:space="preserve"><value>الاسم (عربي)</value></data>
+	<data name="Svc_DescriptionEn" xml:space="preserve"><value>الوصف (إنجليزي)</value></data>
+	<data name="Svc_DescriptionAr" xml:space="preserve"><value>الوصف (عربي)</value></data>
+	<data name="Svc_Slug" xml:space="preserve"><value>اسم الرابط (Slug)</value></data>
+	<data name="Svc_Price" xml:space="preserve"><value>السعر (جنيه)</value></data>
+	<data name="Svc_ShowPrice" xml:space="preserve"><value>إظهار السعر في الموقع</value></data>
+	<data name="Svc_Duration" xml:space="preserve"><value>المدة (بالدقائق)</value></data>
+	<data name="Svc_BookableOnline" xml:space="preserve"><value>يمكن حجزها أونلاين</value></data>
+	<data name="Svc_DisplayOrder" xml:space="preserve"><value>ترتيب العرض</value></data>
+	<data name="Svc_IsActive" xml:space="preserve"><value>مفعّلة</value></data>
 </root>

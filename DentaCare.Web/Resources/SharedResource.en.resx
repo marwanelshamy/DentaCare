@@ -103,4 +103,16 @@
 	<data name="Cat_SlugHint" xml:space="preserve"><value>Leave empty to generate it from the English name.</value></data>
 	<data name="Cat_HasServices" xml:space="preserve"><value>This category still contains services. Move or delete them first.</value></data>
 	<data name="Cat_ServicesCount" xml:space="preserve"><value>Services</value></data>
+	<data name="Svc_Category" xml:space="preserve"><value>Category</value></data>
+	<data name="Svc_NameEn" xml:space="preserve"><value>Name (English)</value></data>
+	<data name="Svc_NameAr" xml:space="preserve"><value>Name (Arabic)</value></data>
+	<data name="Svc_DescriptionEn" xml:space="preserve"><value>Description (English)</value></data>
+	<data name="Svc_DescriptionAr" xml:space="preserve"><value>Description (Arabic)</value></data>
+	<data name="Svc_Slug" xml:space="preserve"><value>Slug (URL name)</value></data>
+	<data name="Svc_Price" xml:space="preserve"><value>Price (EGP)</value></data>
+	<data name="Svc_ShowPrice" xml:space="preserve"><value>Show price on the website</value></data>
+	<data name="Svc_Duration" xml:space="preserve"><value>Duration (minutes)</value></data>
+	<data name="Svc_BookableOnline" xml:space="preserve"><value>Can be booked online</value></data>
+	<data name="Svc_DisplayOrder" xml:space="preserve"><value>Display order</value></data>
+	<data name="Svc_IsActive" xml:space="preserve"><value>Active</value></data>
 </root>
