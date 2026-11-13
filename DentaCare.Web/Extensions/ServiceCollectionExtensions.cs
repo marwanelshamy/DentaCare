@@ -13,6 +13,8 @@ public static class ServiceCollectionExtensions
     {
         services.AddScoped<IAccountService, AccountService>();
         services.AddScoped<ISpecializationService, SpecializationService>();
+        services.AddScoped<IServiceCategoryService, ServiceCategoryService>();
+        services.AddScoped<IDentalServiceService, DentalServiceService>();
         // Each new feature service is registered here.
         return services;
     }

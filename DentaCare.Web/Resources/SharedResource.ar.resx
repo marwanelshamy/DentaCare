@@ -72,4 +72,32 @@
 	<data name="Common_Order" xml:space="preserve"><value>الترتيب</value></data>
 	<data name="Common_Total" xml:space="preserve"><value>الإجمالي</value></data>
 	<data name="Common_ConfirmDelete" xml:space="preserve"><value>هل أنت متأكد من حذف هذا العنصر؟</value></data>
+	<data name="Cat_NameEn" xml:space="preserve"><value>الاسم (إنجليزي)</value></data>
+	<data name="Cat_NameAr" xml:space="preserve"><value>الاسم (عربي)</value></data>
+	<data name="Cat_Slug" xml:space="preserve"><value>اسم الرابط (Slug)</value></data>
+	<data name="Cat_DisplayOrder" xml:space="preserve"><value>ترتيب العرض</value></data>
+	<data name="Cat_IsActive" xml:space="preserve"><value>مفعّل</value></data>
+	<data name="Menu_ServiceCategories" xml:space="preserve"><value>أقسام الخدمات</value></data>
+	<data name="Cat_Add" xml:space="preserve"><value>إضافة قسم</value></data>
+	<data name="Cat_Edit" xml:space="preserve"><value>تعديل قسم</value></data>
+	<data name="Cat_Created" xml:space="preserve"><value>تم إضافة القسم بنجاح.</value></data>
+	<data name="Cat_Updated" xml:space="preserve"><value>تم تعديل القسم بنجاح.</value></data>
+	<data name="Cat_Deleted" xml:space="preserve"><value>تم حذف القسم.</value></data>
+	<data name="Cat_SlugTaken" xml:space="preserve"><value>اسم الرابط هذا مستخدم في قسم آخر.</value></data>
+	<data name="Cat_SlugInvalid" xml:space="preserve"><value>تعذر إنشاء اسم الرابط. اكتبه بحروف إنجليزية وأرقام وشرطات.</value></data>
+	<data name="Cat_SlugHint" xml:space="preserve"><value>اتركه فارغاً ليتم إنشاؤه من الاسم الإنجليزي.</value></data>
+	<data name="Cat_HasServices" xml:space="preserve"><value>هذا القسم ما زال يحتوي على خدمات. انقلها أو احذفها أولاً.</value></data>
+	<data name="Cat_ServicesCount" xml:space="preserve"><value>الخدمات</value></data>
+	<data name="Svc_Category" xml:space="preserve"><value>القسم</value></data>
+	<data name="Svc_NameEn" xml:space="preserve"><value>الاسم (إنجليزي)</value></data>
+	<data name="Svc_NameAr" xml:space="preserve"><value>الاسم (عربي)</value></data>
+	<data name="Svc_DescriptionEn" xml:space="preserve"><value>الوصف (إنجليزي)</value></data>
+	<data name="Svc_DescriptionAr" xml:space="preserve"><value>الوصف (عربي)</value></data>
+	<data name="Svc_Slug" xml:space="preserve"><value>اسم الرابط (Slug)</value></data>
+	<data name="Svc_Price" xml:space="preserve"><value>السعر (جنيه)</value></data>
+	<data name="Svc_ShowPrice" xml:space="preserve"><value>إظهار السعر في الموقع</value></data>
+	<data name="Svc_Duration" xml:space="preserve"><value>المدة (بالدقائق)</value></data>
+	<data name="Svc_BookableOnline" xml:space="preserve"><value>يمكن حجزها أونلاين</value></data>
+	<data name="Svc_DisplayOrder" xml:space="preserve"><value>ترتيب العرض</value></data>
+	<data name="Svc_IsActive" xml:space="preserve"><value>مفعّلة</value></data>
 </root>
