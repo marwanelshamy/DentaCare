@@ -115,4 +115,16 @@
 	<data name="Svc_BookableOnline" xml:space="preserve"><value>Can be booked online</value></data>
 	<data name="Svc_DisplayOrder" xml:space="preserve"><value>Display order</value></data>
 	<data name="Svc_IsActive" xml:space="preserve"><value>Active</value></data>
+	<data name="Menu_DentalServices" xml:space="preserve"><value>Services</value></data>
+	<data name="Svc_Add" xml:space="preserve"><value>Add service</value></data>
+	<data name="Svc_Edit" xml:space="preserve"><value>Edit service</value></data>
+	<data name="Svc_Created" xml:space="preserve"><value>Service created successfully.</value></data>
+	<data name="Svc_Updated" xml:space="preserve"><value>Service updated successfully.</value></data>
+	<data name="Svc_Deleted" xml:space="preserve"><value>Service deleted.</value></data>
+	<data name="Svc_SlugTaken" xml:space="preserve"><value>This slug is already used by another service.</value></data>
+	<data name="Svc_SlugInvalid" xml:space="preserve"><value>Could not build a slug. Enter one using English letters, numbers and dashes.</value></data>
+	<data name="Svc_SlugHint" xml:space="preserve"><value>Leave empty to generate it from the English name.</value></data>
+	<data name="Svc_CategoryInvalid" xml:space="preserve"><value>Please select a valid category.</value></data>
+	<data name="Svc_AllCategories" xml:space="preserve"><value>All categories</value></data>
+	<data name="Svc_PriceOnRequest" xml:space="preserve"><value>Price on consultation</value></data>
 </root>
