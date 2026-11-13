@@ -1,0 +1,95 @@
+﻿@model DentaCare.Web.ViewModels.Admin.DentalServices.DentalServiceFormViewModel
+@using System.Globalization
+@{
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+
+<input type="hidden" asp-for="Id" />
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" class="form-select">
+            <option value="0">-- @L["Svc_Category"] --</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.Id">@(isAr ? c.NameAr : c.NameEn)</option>
+            }
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6"></div>
+
+    <div class="col-md-6">
+        <label asp-for="NameEn" class="form-label"></label>
+        <input asp-for="NameEn" class="form-control" dir="ltr" />
+        <span asp-validation-for="NameEn" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="NameAr" class="form-label"></label>
+        <input asp-for="NameAr" class="form-control" dir="rtl" />
+        <span asp-validation-for="NameAr" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="DescriptionEn" class="form-label"></label>
+        <textarea asp-for="DescriptionEn" class="form-control" rows="3" dir="ltr"></textarea>
+        <span asp-validation-for="DescriptionEn" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="DescriptionAr" class="form-label"></label>
+        <textarea asp-for="DescriptionAr" class="form-control" rows="3" dir="rtl"></textarea>
+        <span asp-validation-for="DescriptionAr" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Slug" class="form-label"></label>
+        <input asp-for="Slug" class="form-control" dir="ltr" />
+        <div class="form-text">@L["Svc_SlugHint"]</div>
+        <span asp-validation-for="Slug" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" type="text" inputmode="decimal" dir="ltr" />
+        <span asp-validation-for="Price" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end">
+        <div class="form-check mb-2">
+            <input asp-for="ShowPrice" class="form-check-input" />
+            <label asp-for="ShowPrice" class="form-check-label"></label>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="DurationMinutes" class="form-label"></label>
+        <input asp-for="DurationMinutes" class="form-control" type="number" />
+        <span asp-validation-for="DurationMinutes" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end">
+        <div class="form-check mb-2">
+            <input asp-for="IsBookableOnline" class="form-check-input" />
+            <label asp-for="IsBookableOnline" class="form-check-label"></label>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="DisplayOrder" class="form-label"></label>
+        <input asp-for="DisplayOrder" class="form-control" type="number" />
+        <span asp-validation-for="DisplayOrder" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end">
+        <div class="form-check mb-2">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label"></label>
+        </div>
+    </div>
+</div>

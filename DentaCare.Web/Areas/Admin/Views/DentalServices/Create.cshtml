@@ -1,0 +1,21 @@
+﻿@model DentaCare.Web.ViewModels.Admin.DentalServices.DentalServiceFormViewModel
+@{
+    ViewData["Title"] = L["Svc_Add"].Value;
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Create" method="post" novalidate>
+            <partial name="_Form" model="Model" />
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">@L["Common_Save"]</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">@L["Common_Cancel"]</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

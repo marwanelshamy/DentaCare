@@ -1,0 +1,104 @@
+﻿@model DentaCare.Web.ViewModels.Admin.DentalServices.DentalServiceIndexViewModel
+@using DentaCare.Web.ViewModels.Shared
+@using System.Globalization
+@{
+    ViewData["Title"] = L["Menu_DentalServices"].Value;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+    var pager = new PagerViewModel(
+        Model.Result.PageNumber,
+        Model.Result.TotalPages,
+        p => Url.Action("Index", new { page = p, search = Model.Search, categoryId = Model.CategoryId }) ?? "#");
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <form method="get" class="d-flex flex-wrap gap-2">
+        <input type="text" name="search" value="@Model.Search" class="form-control form-control-sm"
+               placeholder="@L["Common_SearchPlaceholder"]" style="min-width:220px" />
+
+        <select name="categoryId" class="form-select form-select-sm" style="min-width:180px"
+                onchange="this.form.submit()">
+            <option value="">@L["Svc_AllCategories"]</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@(isAr ? c.NameAr : c.NameEn)</option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-outline-primary btn-sm">@L["Common_Search"]</button>
+    </form>
+
+    <a class="btn btn-primary btn-sm" asp-action="Create">+ @L["Svc_Add"]</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>@L["Common_Order"]</th>
+                    <th>@L["Svc_NameEn"]</th>
+                    <th>@L["Svc_NameAr"]</th>
+                    <th>@L["Svc_Category"]</th>
+                    <th>@L["Svc_Price"]</th>
+                    <th>@L["Svc_Duration"]</th>
+                    <th>@L["Common_Status"]</th>
+                    <th class="text-end">@L["Common_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Result.Items.Any())
+                {
+                    <tr><td colspan="8" class="text-center text-muted py-4">@L["Common_NoResults"]</td></tr>
+                }
+
+                @foreach (var item in Model.Result.Items)
+                {
+                    <tr>
+                        <td>@item.DisplayOrder</td>
+                        <td dir="ltr" class="text-start">@item.NameEn</td>
+                        <td>@item.NameAr</td>
+                        <td>@(isAr ? item.CategoryNameAr : item.CategoryNameEn)</td>
+                        <td dir="ltr" class="text-start">
+                            @if (item.ShowPrice)
+                            {
+                                @item.Price.ToString("N0")
+                                <text> EGP</text>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">@L["Svc_PriceOnRequest"]</span>
+                            }
+                        </td>
+                        <td>@item.DurationMinutes <span class="text-muted small">min</span></td>
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="badge text-bg-success">@L["Common_Active"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">@L["Common_Inactive"]</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <a class="btn btn-outline-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">@L["Common_Edit"]</a>
+
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="m-0"
+                                      data-confirm="@L["Common_ConfirmDelete"]">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">@L["Common_Delete"]</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="text-muted small">@L["Common_Total"]: @Model.Result.TotalCount</span>
+        <partial name="_Pager" model="pager" />
+    </div>
+</div>
