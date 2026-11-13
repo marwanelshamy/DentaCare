@@ -17,6 +17,8 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Specialization> Specializations { get; set; } = null!;
     public DbSet<ServiceCategory> ServiceCategories { get; set; } = null!;
     public DbSet<DentalService> DentalServices { get; set; } = null!;
+    public DbSet<Branch> Branches { get; set; } = null!;
+    public DbSet<BranchWorkingHour> BranchWorkingHours { get; set; } = null!;
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder); // REQUIRED: creates the Identity tables
