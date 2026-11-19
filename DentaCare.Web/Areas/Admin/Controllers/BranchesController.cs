@@ -18,11 +18,8 @@ public class BranchesController : Controller
     // GET: /Admin/Branches?search=...&page=2
     public async Task<IActionResult> Index(string? search, int page = 1)
     {
-        if (page < 1) page = 1;
-
-        ViewBag.Search = search; // keeps the search box filled after submit
         var result = await _service.GetPagedAsync(search, page, PageSize);
-        return View(result);
+        return View(new BranchIndexViewModel { Result = result, Search = search });
     }
 
     [HttpGet]

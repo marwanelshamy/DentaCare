@@ -27,21 +27,20 @@ public class BranchService : IBranchService
                 (b.Phone != null && b.Phone.Contains(term)));
         }
 
-        var total = await query.CountAsync();
-
-        var items = await query
+        var projected = query
             .OrderBy(b => b.DisplayOrder)
             .ThenBy(b => b.NameEn)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .ToListAsync();
+            .Select(b => new BranchListItemViewModel
+            {
+                Id = b.Id,
+                NameEn = b.NameEn,
+                NameAr = b.NameAr,
+                Phone = b.Phone,
+                DisplayOrder = b.DisplayOrder,
+                IsActive = b.IsActive
+            });
 
-        // Press F12 on PagedResult to confirm the order is (items, totalCount, page, pageSize).
-        return new PagedResult<BranchListItemViewModel>(
-            items.Select(b => b.ToListItem()).ToList(),
-            total,
-            page,
-            pageSize);
+        return await PagedResult<BranchListItemViewModel>.CreateAsync(projected, page, pageSize);
     }
 
     public BranchFormViewModel GetNewForm() => new()
