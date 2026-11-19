@@ -1,3 +1,4 @@
+using DentaCare.Web.Data.Seeders;
 using DentaCare.Web.Models.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -25,5 +26,6 @@ public static class AppDbInitializer
         await AdminUserSeeder.SeedAsync(sp.GetRequiredService<UserManager<ApplicationUser>>(), config, logger);
         await SpecializationSeeder.SeedAsync(db, logger);
         await ServiceCatalogSeeder.SeedAsync(db, logger);
+        await BranchSeeder.SeedAsync(db, logger);
     }
 }
